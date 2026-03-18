@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Gracias por leer!</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding-top: 50px; background-color: #f9f9f9; }
+        .card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); display: inline-block; }
+        #btn-like { font-size: 80px; cursor: pointer; transition: transform 0.2s; display: block; }
+        #btn-like:active { transform: scale(0.9); }
+        .count-text { font-size: 24px; color: #555; margin-top: 10px; }
+        #contador { font-weight: bold; color: #e91e63; font-size: 30px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>¿Te gustó la novela?</h1>
+        <p>Tu opinión me ayuda a seguir escribiendo.</p>
+        <span id="btn-like">❤️</span>
+        <div class="count-text">¡Llevamos <span id="contador">0</span> likes!</div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btn-like');
+        const display = document.getElementById('contador');
+
+        // Cargamos los likes que ya existen (en la memoria del navegador por ahora)
+        let likes = localStorage.getItem('contador_novela') || 0;
+        display.innerText = likes;
+
+        btn.addEventListener('click', () => {
+            likes++;
+            display.innerText = likes;
+            localStorage.setItem('contador_novela', likes);
+            alert("¡Muchas gracias! Tu voto ha sido registrado.");
+        });
+    </script>
+</body>
+</html>
